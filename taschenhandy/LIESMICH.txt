@@ -1,0 +1,30 @@
+TASCHENHANDY 0.4 (Fabric, Minecraft 1.21.11) - noch nicht kompiliert oder getestet
+
+JAR BAUEN (GitHub)
+Gesamten Ordner inkl. .github in ein Repository hochladen > Actions > "JAR bauen" >
+beim fertigen Lauf unter Artifacts "taschenhandy-jar" laden. Mit Fabric API in den mods-Ordner.
+Bei rotem Lauf: Fehlermeldung aus dem Schritt "gradle build" kopieren.
+
+BEDIENUNG
+Z: klein > gross > zu. Klein: Mausrad waehlt, Mausradklick drueckt. Gross: Mauszeiger, Esc = klein.
+Kamera: Mausradklick = Foto, Mausrad = Zoom, F5 = Ansicht, Z = zurueck.
+Fotos liegen in .minecraft/screenshots/handy. Lage des 3D-Handys: Konstanten in Phone3D.java.
+
+BOT EINRICHTEN (einer von euch, Python 3.10+)
+1. discord.com/developers > New Application > Bot: Token kopieren, "Server Members Intent"
+   und "Message Content Intent" einschalten. Token niemals ins Repository hochladen.
+2. Einladen mit Scopes bot + applications.commands und den Rechten: Kanaele ansehen,
+   Kanaele verwalten, Nachrichten senden, In Threads senden, Private Threads erstellen,
+   Threads verwalten, Verbinden, Sprechen.
+3. Textkanal #handy anlegen, den alle Mitspieler sehen duerfen.
+4. Umgebungsvariablen: DISCORD_TOKEN, GUILD_ID (Server-ID), HANDY_CHANNEL_ID (#handy),
+   PUBLIC_URL (https-Adresse des Bots), PORT (optional, 8080).
+5. cd bot && pip install -r requirements.txt && python bot.py
+6. HTTPS: z. B. Reverse Proxy (Caddy) oder "cloudflared tunnel --url http://localhost:8080".
+   Die Mod akzeptiert http nur fuer localhost. Beim Schnelltunnel wechselt die Adresse bei
+   jedem Neustart, dann muss sich jeder neu verbinden.
+
+DATENSCHUTZ
+Private Threads koennen auch Mitglieder mit "Threads verwalten" (z. B. Admins) lesen,
+und wer den Bot betreibt, kann alles sehen. Das Handy loescht nach 30 Tagen, Discord nicht.
+Der Zugangsschluessel liegt in config/taschenhandy.json: nicht weitergeben.
